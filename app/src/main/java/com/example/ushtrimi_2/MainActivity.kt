@@ -3,6 +3,7 @@ package com.example.ushtrimi_2
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -64,6 +65,19 @@ class MainActivity : ComponentActivity() {
 
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val action = intent?.action
+        val category = intent?.categories?.firstOrNull()?:""
+        val data = intent?.getStringExtra(Intent.EXTRA_TEXT)
+
+        //receviging Image from other apps
+
+        //val imageUri = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+        val imageContent   = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+
+
+        Log.d(TAG,"action: "+ action + "\n" +
+                "Category: "+category +"\n" +
+                "data: " + imageContent)
         setContent {
             Ushtrimi_2Theme {
                 AppNavigation()
