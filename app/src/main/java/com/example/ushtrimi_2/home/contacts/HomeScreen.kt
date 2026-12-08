@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ushtrimi_2.R
 import kotlin.uuid.Uuid
 
@@ -40,9 +41,9 @@ import kotlin.uuid.Uuid
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    onContactClicked: (String) -> Unit
+    onContactClicked: (String) -> Unit,
+    contactsViewModel: ContactsViewModel = viewModel()
 ) {
-    val repo = remember { ContactsRepo() }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
@@ -95,7 +96,7 @@ fun HomeScreen(
 
     ) { innerPadding ->
         ContactsList(
-            contacts = repo.getContacts(),
+            contacts = contactsViewModel.contacts,
             modifier = Modifier.padding(innerPadding),
             onContactClicked = onContactClicked
         )
